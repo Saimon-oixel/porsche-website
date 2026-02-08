@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Car Showcase</title>
+<style>
+/* Basic Reset */
+* { margin:0; padding:0; box-sizing:border-box; }
+body, html { width:100%; height:100%; font-family: 'Arial', sans-serif; overflow-x:hidden; background:#111; color:#fff; }
+
+/* Hero Section */
+header {
+  position:relative;
+  width:100%;
+  height:100vh;
+  background:#111;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+}
+header h1 {
+  font-size:5vw;
+  color:#fff;
+  text-align:center;
+  animation:fadeInUp 2s ease forwards;
+  text-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+@keyframes fadeInUp { from {opacity:0; transform:translateY(50px);} to {opacity:1; transform:translateY(0);} }
+
+/* Particle Background */
+.particle { position:absolute; width:4px; height:4px; background:#fff; border-radius:50%; opacity:0.3; }
+
+/* Carousel */
+.carousel {
+  position:relative; width:100%; max-width:900px; margin:auto; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+}
+.carousel img {
+  width:100%; max-width:900px; border-radius:15px;
+  box-shadow:0 15px 50px rgba(0,0,0,0.7);
+  position:absolute; opacity:0; transition:opacity 1s ease-in-out, transform 1s ease-in-out;
+}
+.carousel img.active { opacity:1; transform:scale(1); }
+
+/* Sections */
+.section { padding:80px 8%; text-align:center; position:relative; background:#111; overflow:hidden; }
+.section h2 { font-size:2.5rem; margin-bottom:20px; color:#fff; animation:fadeInUp 1.5s ease forwards; }
+.section p { font-size:1.1rem; color:#ccc; margin-bottom:25px; }
+
+/* Buttons */
+.btn {
+  display:inline-block;
+  padding:14px 28px;
+  border-radius:30px;
+  background:#fff; color:#111;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+  margin-top:15px;
+  transition:0.4s;
+}
+.btn:hover { background:#e0e0e0; transform:scale(1.05); }
+
+/* Color Picker */
+.color-select { display:flex; gap:15px; justify-content:center; margin-top:20px; }
+.color-dot { width:28px; height:28px; border-radius:50%; border:2px solid #fff; cursor:pointer; transition:0.3s; }
+.color-dot:hover { transform:scale(1.3); }
+
+/* Specs Section */
+.specs { display:flex; justify-content:center; gap:50px; flex-wrap:wrap; margin-top:40px; }
+.spec { font-size:16px; color:#ccc; background:rgba(255,255,255,0.05); padding:20px; border-radius:12px; transition:0.5s; }
+.spec:hover { background:rgba(255,255,255,0.1); transform:translateY(-5px); }
+
+/* Scroll Animation */
+.scroll-fade { opacity:0; transform:translateY(30px); transition:1s ease; }
+.scroll-fade.show { opacity:1; transform:translateY(0); }
+
+/* Responsive */
+@media(max-width:768px) { header h1{font-size:8vw;} .specs{flex-direction:column; gap:20px;} }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Luxury Automotive Experience</h1>
+</header>
+
+<section class="carousel">
+  <img id="car1" src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg" class="active" alt="Car 1">
+  <img id="car2" src="https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg" alt="Car 2">
+  <img id="car3" src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" alt="Car 3">
+</section>
+
+<section class="section">
+  <h2>Precision Meets Power</h2>
+  <p>Experience the perfect harmony of engineering excellence and luxurious design. Every curve, every detail, engineered for thrill.</p>
+
+  <div class="color-select">
+    <div class="color-dot" style="background:#000;" onclick="showImage(0)"></div>
+    <div class="color-dot" style="background:#fff;" onclick="showImage(1)"></div>
+    <div class="color-dot" style="background:#b30000;" onclick="showImage(2)"></div>
+  </div>
+
+  <a class="btn" href="#">Book a Test Drive</a>
+</section>
+
+<section class="section">
+  <h2>Performance Specs</h2>
+  <div class="specs">
+    <div class="spec">0-60 mph: <strong>2.8s</strong></div>
+    <div class="spec">Top Speed: <strong>205 mph</strong></div>
+    <div class="spec">Horsepower: <strong>640 hp</strong></div>
+    <div class="spec">Engine: <strong>3.8L Twin Turbo</strong></div>
+  </div>
+</section>
+
+<script>
+// Carousel
+const images = document.querySelectorAll('.carousel img');
+let current=0;
+function showImage(idx){
+  images.forEach((img,i)=> img.classList.remove('active'));
+  images[idx].classList.add('active');
+  current=idx;
+}
+// Auto-rotate
+setInterval(()=>{ showImage((current+1)%images.length); },5000);
+
+// Scroll fade animation
+const fadeEls = document.querySelectorAll('.scroll-fade');
+window.addEventListener('scroll',()=>{
+  const trigger = window.innerHeight*0.85;
+  fadeEls.forEach(el=>{
+    if(el.getBoundingClientRect().top < trigger) el.classList.add('show');
+  });
+});
+</script>
+</body>
+</html>
